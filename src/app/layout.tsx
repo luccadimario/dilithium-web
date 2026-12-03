@@ -19,7 +19,7 @@ const spaceMono = Space_Mono({
 
 export const metadata: Metadata = {
   metadataBase: new URL('https://dilithiumcoin.com'),
-  title: 'Dilithium (DLT) | Post-Quantum Cryptocurrency',
+  title: 'Dilithium (DLT) | Post-Quantum Proof-of-Work Cryptocurrency',
   description:
     'Dilithium (DLT) is a post-quantum cryptocurrency: every transaction is signed with CRYSTALS-Dilithium (NIST FIPS 204), so it stays secure when quantum computers arrive. Proof-of-work, 25M fixed supply, SHA-256 mining.',
   alternates: { canonical: '/' },
@@ -54,7 +54,7 @@ export const metadata: Metadata = {
     apple: '/apple-touch-icon.png',
   },
   openGraph: {
-    title: 'Dilithium (DLT) | Post-Quantum Cryptocurrency',
+    title: 'Dilithium (DLT) | Post-Quantum Proof-of-Work Cryptocurrency',
     description:
       'A post-quantum cryptocurrency built from the ground up in Go. CRYSTALS-Dilithium signatures, fixed supply, SHA-256 proof-of-work mining.',
     siteName: 'Dilithium',
@@ -71,7 +71,7 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'Dilithium (DLT) | Post-Quantum Cryptocurrency',
+    title: 'Dilithium (DLT) | Post-Quantum Proof-of-Work Cryptocurrency',
     description:
       'A post-quantum cryptocurrency built from scratch in Go. CRYSTALS-Dilithium signatures, 25M fixed supply, SHA-256 PoW.',
     images: ['/og-image.png'],
