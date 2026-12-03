@@ -50,8 +50,8 @@ export default function QuantumSafePage() {
               Why <span className="text-gradient-crystal">Dilithium</span> Over RSA
             </h1>
             <p className="text-space-600 text-lg sm:text-xl max-w-2xl mx-auto leading-relaxed">
-              RSA has secured the internet for decades. But quantum computers will break it.
-              CRYSTALS-Dilithium is the NIST-standardized replacement — and DLT uses it from the start.
+              RSA and the ECDSA signatures behind most cryptocurrencies have secured the internet for decades. But quantum computers will break them.
+              CRYSTALS-Dilithium is the NIST-standardized replacement, and DLT is a post-quantum cryptocurrency that has used it from the start.
             </p>
           </div>
         </section>

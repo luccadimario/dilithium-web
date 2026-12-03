@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
 import { Orbitron, Space_Mono } from 'next/font/google';
 import './globals.css';
+import { DISCORD_URL, GITHUB_URL } from '@/components/links';
 
 const orbitron = Orbitron({
   variable: '--font-orbitron',
@@ -18,9 +19,10 @@ const spaceMono = Space_Mono({
 
 export const metadata: Metadata = {
   metadataBase: new URL('https://dilithiumcoin.com'),
-  title: 'Dilithium (DLT) — Quantum-Safe Proof-of-Work Cryptocurrency',
+  title: 'Dilithium (DLT) — Post-Quantum Cryptocurrency',
   description:
-    'Dilithium is a quantum-safe proof-of-work cryptocurrency built from scratch in Go. Post-quantum CRYSTALS-Dilithium signatures, fixed supply of 25M DLT, SHA-256 mining. Power the next frontier.',
+    'Dilithium (DLT) is a post-quantum cryptocurrency: every transaction is signed with CRYSTALS-Dilithium (NIST FIPS 204), so it stays secure when quantum computers arrive. Proof-of-work, 25M fixed supply, SHA-256 mining.',
+  alternates: { canonical: '/' },
   keywords: [
     'dilithium',
     'dilithium crypto',
@@ -33,7 +35,12 @@ export const metadata: Metadata = {
     'quantum-safe cryptocurrency',
     'quantum-safe crypto',
     'post-quantum cryptocurrency',
+    'post quantum cryptocurrency',
     'post-quantum crypto',
+    'post-quantum blockchain',
+    'quantum-resistant cryptocurrency',
+    'ML-DSA',
+    'FIPS 204',
     'quantum resistant blockchain',
     'CRYSTALS-Dilithium',
     'proof of work',
@@ -47,9 +54,9 @@ export const metadata: Metadata = {
     apple: '/apple-touch-icon.png',
   },
   openGraph: {
-    title: 'Dilithium (DLT) — Quantum-Safe. Power the Next Frontier.',
+    title: 'Dilithium (DLT) — Post-Quantum Cryptocurrency',
     description:
-      'A quantum-safe proof-of-work cryptocurrency built from the ground up in Go. Post-quantum signatures. Fixed supply. SHA-256 mining.',
+      'A post-quantum cryptocurrency built from the ground up in Go. CRYSTALS-Dilithium signatures, fixed supply, SHA-256 proof-of-work mining.',
     siteName: 'Dilithium',
     type: 'website',
     url: 'https://dilithiumcoin.com',
@@ -58,17 +65,53 @@ export const metadata: Metadata = {
         url: '/og-image.png',
         width: 1200,
         height: 630,
-        alt: 'Dilithium — Quantum-Safe Proof-of-Work Cryptocurrency',
+        alt: 'Dilithium — Post-Quantum Cryptocurrency',
       },
     ],
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'Dilithium (DLT) — Quantum-Safe Proof-of-Work Cryptocurrency',
+    title: 'Dilithium (DLT) — Post-Quantum Cryptocurrency',
     description:
-      'Built from scratch in Go. Post-quantum CRYSTALS-Dilithium signatures, 25M fixed supply, SHA-256 PoW.',
+      'A post-quantum cryptocurrency built from scratch in Go. CRYSTALS-Dilithium signatures, 25M fixed supply, SHA-256 PoW.',
     images: ['/og-image.png'],
   },
+};
+
+// Tells search engines what the site is: the organization and its
+// post-quantum cryptocurrency, with links to its official profiles.
+const structuredData = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': 'Organization',
+      '@id': 'https://dilithiumcoin.com/#org',
+      name: 'Dilithium',
+      url: 'https://dilithiumcoin.com',
+      logo: 'https://dilithiumcoin.com/apple-touch-icon.png',
+      email: 'dev@dilithiumcoin.com',
+      sameAs: [GITHUB_URL, DISCORD_URL],
+    },
+    {
+      '@type': 'WebSite',
+      '@id': 'https://dilithiumcoin.com/#website',
+      name: 'Dilithium (DLT)',
+      alternateName: 'Dilithium post-quantum cryptocurrency',
+      url: 'https://dilithiumcoin.com',
+      publisher: { '@id': 'https://dilithiumcoin.com/#org' },
+    },
+    {
+      '@type': 'SoftwareApplication',
+      name: 'Dilithium node, wallet and miner',
+      applicationCategory: 'FinanceApplication',
+      operatingSystem: 'macOS, Linux, Windows',
+      description:
+        'Open-source software for Dilithium (DLT), a post-quantum cryptocurrency secured by CRYSTALS-Dilithium signatures.',
+      downloadUrl: 'https://github.com/luccadimario/dilithiumcoin/releases/latest',
+      offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
+      publisher: { '@id': 'https://dilithiumcoin.com/#org' },
+    },
+  ],
 };
 
 export default function RootLayout({
@@ -84,6 +127,10 @@ export default function RootLayout({
           fontFamily: "'Space Mono', monospace, sans-serif",
         }}
       >
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData) }}
+        />
         {children}
       </body>
     </html>

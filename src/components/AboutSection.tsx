@@ -53,7 +53,7 @@ export default function AboutSection() {
           </h2>
           <p className="text-space-600 max-w-2xl mx-auto text-base sm:text-lg leading-relaxed">
             Inspired by the crystalline power source from Star Trek, Dilithium (DLT) is a
-            proof-of-work cryptocurrency built entirely from scratch in Go. No forks, no
+            post-quantum, proof-of-work cryptocurrency built entirely from scratch in Go. No forks, no
             copy-paste — a blockchain engineered from first principles.
           </p>
         </div>
