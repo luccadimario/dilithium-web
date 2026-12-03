@@ -113,11 +113,11 @@ export default function DocsPage() {
               <span className="text-gradient-crystal">Overview</span>
             </h2>
             <p className="text-space-600 leading-relaxed mb-8">
-              Dilithium ships as a set of standalone binaries. Download the ones you need for your platform from{' '}
+              Dilithium ships as a set of standalone binaries, packaged in one bundle per platform. Download yours from{' '}
               <a href={RELEASES_URL} target="_blank" rel="noopener noreferrer" className="text-crystal-400 hover:underline">
                 GitHub Releases
               </a>{' '}
-              and make them executable.
+              and unpack it.
             </p>
 
             <div className="overflow-x-auto">
@@ -149,9 +149,18 @@ export default function DocsPage() {
             </div>
 
             <div className="mt-6 space-y-3">
-              <CodeBlock label="Make binaries executable (macOS / Linux)">chmod +x dilithium-*</CodeBlock>
+              <p className="text-space-600 text-sm">
+                Easiest: download the bundle for your platform (<span className="font-mono text-crystal-400">dilithium-&lt;version&gt;-macos-arm64.tar.gz</span>,{' '}
+                <span className="font-mono text-crystal-400">-linux-amd64.tar.gz</span>, <span className="font-mono text-crystal-400">-linux-arm64.tar.gz</span>,{' '}
+                <span className="font-mono text-crystal-400">-windows-amd64.zip</span>, …). It unpacks to a folder with all the binaries above under their short names, ready to run.
+              </p>
+              <CodeBlock label="Unpack a bundle">tar xzf dilithium-*-macos-arm64.tar.gz &amp;&amp; cd dilithium-*-macos-arm64</CodeBlock>
+              <CodeBlock label="macOS only, once: allow the downloaded files to run">xattr -dr com.apple.quarantine .</CodeBlock>
+              <p className="text-space-600 text-sm pt-2">
+                Prefer individual files? Each binary is also in the release on its own (e.g. <span className="font-mono text-crystal-400">dilithium-cli-darwin-arm64</span>). Keep the miner in the same folder as the node, then:
+              </p>
+              <CodeBlock label="Make them runnable (macOS / Linux)">chmod +x dilithium-*</CodeBlock>
               <CodeBlock label="Give them short names (dilithium-cli-darwin-arm64 → dilithium-cli, etc.)">{'for f in dilithium-*-*64; do mv "$f" "${f%-*-*}"; done'}</CodeBlock>
-              <CodeBlock label="macOS only: allow the downloaded binaries to run">xattr -d com.apple.quarantine dilithium*</CodeBlock>
             </div>
           </div>
         </section>

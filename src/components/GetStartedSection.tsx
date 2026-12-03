@@ -18,12 +18,11 @@ const steps = [
   {
     number: '01',
     title: 'Download',
-    description: 'From GitHub Releases, download the node (dilithium-<platform>), dilithium-cli and dilithium-miner for your platform into one folder. On macOS or Linux, make them runnable and give them short names:',
+    description: 'Grab the bundle for your platform from GitHub Releases (for example dilithium-4.4.2-macos-arm64.tar.gz, or the .zip on Windows). It unpacks to a folder with the node, wallet CLI and miner, ready to run. Open a terminal in that folder for the next steps.',
     hasDownload: true,
     commands: [
-      'chmod +x dilithium-*',
-      'for f in dilithium-*-*64; do mv "$f" "${f%-*-*}"; done',
-      'xattr -d com.apple.quarantine dilithium* 2>/dev/null  # macOS only',
+      'tar xzf dilithium-*-macos-arm64.tar.gz && cd dilithium-*-macos-arm64',
+      'xattr -dr com.apple.quarantine .   # macOS only, once',
     ],
   },
   {
