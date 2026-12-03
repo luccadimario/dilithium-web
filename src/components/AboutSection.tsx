@@ -13,7 +13,7 @@ const highlights = [
     ),
     title: 'Proof of Work',
     description:
-      'Pure SHA-256 proof-of-work consensus. No staking, no delegation — security through computational energy.',
+      'Pure SHA-256 proof-of-work consensus. No staking, no delegation. Security through computational energy.',
   },
   {
     icon: (
@@ -35,7 +35,7 @@ const highlights = [
     ),
     title: 'Quantum-Safe Signatures',
     description:
-      'Every transaction signed with CRYSTALS-Dilithium Mode3 — the NIST post-quantum standard. 192-bit quantum-safe security.',
+      'Every transaction signed with CRYSTALS-Dilithium Mode3, the NIST post-quantum standard. 192-bit quantum-safe security.',
     link: '/quantum-safe',
   },
 ];
@@ -54,7 +54,7 @@ export default function AboutSection() {
           <p className="text-space-600 max-w-2xl mx-auto text-base sm:text-lg leading-relaxed">
             Inspired by the crystalline power source from Star Trek, Dilithium (DLT) is a
             post-quantum, proof-of-work cryptocurrency built entirely from scratch in Go. No forks, no
-            copy-paste — a blockchain engineered from first principles.
+            copy-paste. A blockchain engineered from first principles.
           </p>
         </div>
 

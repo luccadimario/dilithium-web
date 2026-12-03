@@ -7,7 +7,7 @@ import { useReveal } from '@/components/useReveal';
 
 const comparisonRows = [
   { label: 'Security Basis', rsa: 'Integer factorization', dilithium: 'Lattice problems (Module-LWE)' },
-  { label: 'Quantum Resistant', rsa: 'No — broken by Shor\'s algorithm', dilithium: 'Yes — NIST PQC standard (2024)' },
+  { label: 'Quantum Resistant', rsa: 'No, broken by Shor\'s algorithm', dilithium: 'Yes, NIST PQC standard (2024)' },
   { label: 'Key Generation', rsa: '~150 ms (2048-bit)', dilithium: '~0.1 ms (Mode3)' },
   { label: 'Sign Speed', rsa: '~1 ms', dilithium: '~0.3 ms' },
   { label: 'Verify Speed', rsa: '~0.05 ms', dilithium: '~0.1 ms' },
@@ -22,7 +22,7 @@ const timelineEvents = [
   { year: '2016', title: 'NIST PQC Competition Begins', description: 'NIST launches a multi-year process to evaluate and standardize post-quantum cryptographic algorithms.' },
   { year: '2022', title: 'CRYSTALS-Dilithium Selected', description: 'After three rounds of evaluation, NIST selects CRYSTALS-Dilithium as the primary standard for digital signatures.' },
   { year: '2024', title: 'FIPS 204 Published', description: 'CRYSTALS-Dilithium is formally standardized as FIPS 204 (ML-DSA), ready for production deployment worldwide.' },
-  { year: '2025', title: 'Dilithium Coin Launches', description: 'DLT launches with CRYSTALS-Dilithium Mode3 signatures from day one — quantum-safe before quantum computers arrive.' },
+  { year: '2025', title: 'Dilithium Coin Launches', description: 'DLT launches with CRYSTALS-Dilithium Mode3 signatures from day one, quantum-safe before quantum computers arrive.' },
 ];
 
 export default function QuantumSafePage() {
@@ -79,7 +79,7 @@ export default function QuantumSafePage() {
               <p>
                 Worse, adversaries are already running{' '}
                 <span className="text-crystal-400">&ldquo;harvest now, decrypt later&rdquo;</span>{' '}
-                attacks — recording encrypted traffic today to break it when quantum hardware is ready.
+                attacks: recording encrypted traffic today to break it when quantum hardware is ready.
                 For a blockchain, where transaction signatures live on-chain permanently, this is an existential risk.
               </p>
 
@@ -87,7 +87,7 @@ export default function QuantumSafePage() {
                 <p className="text-sm font-mono text-nebula-400 uppercase tracking-widest mb-3">The bottom line</p>
                 <p className="text-white text-lg">
                   Every cryptocurrency using RSA or ECDSA signatures will need to migrate before quantum
-                  computers arrive — or risk total loss of funds. DLT is built quantum-safe from block zero.
+                  computers arrive, or risk total loss of funds. DLT is built quantum-safe from block zero.
                 </p>
               </div>
             </div>
@@ -196,7 +196,7 @@ export default function QuantumSafePage() {
                 },
                 {
                   title: 'NIST Level 3 Security',
-                  description: 'Mode3 provides 192-bit quantum-safe security — equivalent to AES-192 against quantum adversaries. This exceeds the security margin of RSA-2048 against classical attacks.',
+                  description: 'Mode3 provides 192-bit quantum-safe security, equivalent to AES-192 against quantum adversaries. This exceeds the security margin of RSA-2048 against classical attacks.',
                 },
                 {
                   title: 'Battle-Tested Implementation',
@@ -208,7 +208,7 @@ export default function QuantumSafePage() {
                 },
                 {
                   title: 'The Tradeoff',
-                  description: 'Dilithium signatures are larger (3.3 KB vs 256 bytes). For a blockchain with one-minute blocks, this is a non-issue — security is worth the extra bytes.',
+                  description: 'Dilithium signatures are larger (3.3 KB vs 256 bytes). For a blockchain with one-minute blocks, this is a non-issue. Security is worth the extra bytes.',
                 },
               ].map((item) => (
                 <div key={item.title} className="card-space p-6">

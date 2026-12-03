@@ -192,13 +192,13 @@ function BlockAnatomy() {
   const [activeField, setActiveField] = useState<string | null>(null);
 
   const fields = [
-    { key: 'index', label: 'Index', value: '1,337', color: 'text-space-400', desc: 'Block\'s position in the chain — each block is numbered sequentially starting from 0 (genesis).' },
+    { key: 'index', label: 'Index', value: '1,337', color: 'text-space-400', desc: 'Block\'s position in the chain. Each block is numbered sequentially starting from 0 (genesis).' },
     { key: 'prevHash', label: 'Previous Hash', value: '0000002835112676fb...', color: 'text-amber-400', desc: 'Fingerprint of the block before this one. This is what links blocks together into a chain.' },
-    { key: 'timestamp', label: 'Timestamp', value: '1770998706', color: 'text-space-400', desc: 'Unix timestamp of when this block was mined — seconds since January 1, 1970.' },
+    { key: 'timestamp', label: 'Timestamp', value: '1770998706', color: 'text-space-400', desc: 'Unix timestamp of when this block was mined (seconds since January 1, 1970).' },
     { key: 'transactions', label: 'Transactions', value: '[coinbase + user txs]', color: 'text-nebula-400', desc: 'List of transactions: every block includes a coinbase (mining reward) plus any pending user transfers.' },
     { key: 'nonce', label: 'Nonce', value: '15,242,104', color: 'text-crystal-400', desc: 'A number guessed by the miner\'s computer. Mining software starts at 0 and increments by 1, millions of times per second, until it finds a nonce that makes the block\'s hash start with enough zeros. This miner tried 15.2 million guesses before finding it.' },
     { key: 'difficulty', label: 'Difficulty', value: '6 (24 bits)', color: 'text-amber-400', desc: 'How many leading zeros the hash must have. Higher difficulty = more zeros = exponentially harder to find.' },
-    { key: 'hash', label: 'Hash', value: '00000068595dd0cba6...', color: 'text-green-400', desc: 'This block\'s fingerprint — a SHA-256 hash of all the above fields combined. Notice the leading zeros!' },
+    { key: 'hash', label: 'Hash', value: '00000068595dd0cba6...', color: 'text-green-400', desc: 'This block\'s fingerprint: a SHA-256 hash of all the above fields combined. Notice the leading zeros!' },
   ];
 
   const active = fields.find(f => f.key === activeField);
@@ -381,7 +381,7 @@ function MiningSimulator() {
       </div>
 
       <div className="text-[11px] text-space-500 leading-relaxed">
-        There is no shortcut — miners can&apos;t reverse-engineer the right nonce. They <span className="text-white">must guess and check</span>,
+        There is no shortcut. Miners can&apos;t reverse-engineer the right nonce. They <span className="text-white">must guess and check</span>,
         millions of times per second. That&apos;s the &quot;work&quot; in proof of work.
       </div>
     </div>
@@ -451,7 +451,7 @@ function DifficultyExplainer() {
       {/* Race explanation */}
       <div className="text-[11px] text-space-500 leading-relaxed">
         <span className="text-crystal-400 font-medium">Why this is fair:</span> Dilithium adjusts difficulty
-        after every block. If a powerful miner joins and blocks get faster, difficulty rises immediately —
+        after every block. If a powerful miner joins and blocks get faster, difficulty rises immediately,
         not after a long epoch. No one can dominate block production by surprise.
       </div>
     </div>
@@ -493,7 +493,7 @@ function BlockComparison() {
   return (
     <div className="space-y-4">
       <div className="text-xs text-space-400 leading-relaxed">
-        Even though every block follows the same rules, no two are alike. Here&apos;s why — look at two consecutive blocks side by side:
+        Even though every block follows the same rules, no two are alike. Here&apos;s why. Look at two consecutive blocks side by side:
       </div>
 
       <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
@@ -536,7 +536,7 @@ function BlockComparison() {
 
       <div className="text-[11px] text-space-500 leading-relaxed">
         The previous block&apos;s hash is baked into the next block. Change <span className="text-white">any</span> historical block
-        and every block after it becomes invalid — that&apos;s what makes the chain tamper-proof.
+        and every block after it becomes invalid. That&apos;s what makes the chain tamper-proof.
       </div>
     </div>
   );
@@ -576,7 +576,7 @@ function StepContent({ step }: { step: Step }) {
           </h2>
           <p className="text-sm text-space-400 max-w-md mx-auto leading-relaxed mb-6">
             This interactive guide will walk you through how blockchains work, what miners actually do,
-            and what makes Dilithium special — no technical background required.
+            and what makes Dilithium special. No technical background required.
           </p>
           <div className="flex flex-wrap justify-center gap-3">
             {[
@@ -603,7 +603,7 @@ function StepContent({ step }: { step: Step }) {
       return (
         <div className="space-y-4">
           <div className="text-xs text-space-400 leading-relaxed">
-            A blockchain is a <span className="text-white font-medium">chain of blocks</span> — each block is a bundle of transactions,
+            A blockchain is a <span className="text-white font-medium">chain of blocks</span>: each block is a bundle of transactions,
             and each one contains the fingerprint (hash) of the block before it. This creates an unbreakable chain
             going all the way back to the very first block: the <span className="text-crystal-400 font-medium">genesis block</span>.
           </div>
@@ -663,7 +663,7 @@ function StepContent({ step }: { step: Step }) {
                   </svg>
                 ),
                 title: '60-Second Block Target',
-                desc: 'Difficulty adjusts per-block, not per-epoch. The chain responds immediately when miners join or leave — no waiting hundreds of blocks for the next adjustment.',
+                desc: 'Difficulty adjusts per-block, not per-epoch. The chain responds immediately when miners join or leave, with no waiting hundreds of blocks for the next adjustment.',
                 color: 'border-crystal-500/20',
               },
               {
@@ -673,7 +673,7 @@ function StepContent({ step }: { step: Step }) {
                   </svg>
                 ),
                 title: 'Quantum-Safe by Design',
-                desc: 'Named after the CRYSTALS-Dilithium post-quantum signature scheme. Dilithium is built with the future in mind — resistant to quantum computing attacks on digital signatures.',
+                desc: 'Named after the CRYSTALS-Dilithium post-quantum signature scheme. Dilithium is built with the future in mind: resistant to quantum computing attacks on digital signatures.',
                 color: 'border-green-500/20',
               },
               {
@@ -693,7 +693,7 @@ function StepContent({ step }: { step: Step }) {
                   </svg>
                 ),
                 title: 'SHA-256 Proof of Work',
-                desc: 'Uses the battle-tested SHA-256 hashing algorithm. Miners compete to find hashes with enough leading zeros — the same proven consensus mechanism that secures Bitcoin.',
+                desc: 'Uses the battle-tested SHA-256 hashing algorithm. Miners compete to find hashes with enough leading zeros, the same proven consensus mechanism that secures Bitcoin.',
                 color: 'border-nebula-500/20',
               },
             ].map((item, i) => (
@@ -730,7 +730,7 @@ function StepContent({ step }: { step: Step }) {
           <h3 className="font-heading text-lg font-bold text-white mb-2">You&apos;re ready to explore!</h3>
           <p className="text-xs text-space-400 max-w-sm mx-auto leading-relaxed mb-5">
             Now you understand how Dilithium works under the hood. Try clicking on blocks,
-            transactions, and stat cards in the explorer — everything is interactive.
+            transactions, and stat cards in the explorer. Everything is interactive.
           </p>
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-2 max-w-lg mx-auto mb-4">
             {[

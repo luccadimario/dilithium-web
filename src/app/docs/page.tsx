@@ -131,12 +131,12 @@ export default function DocsPage() {
                 </thead>
                 <tbody>
                   {[
-                    { binary: 'dilithium', purpose: 'Full node — validates blocks, relays transactions, serves the API', node: 'Is the node' },
+                    { binary: 'dilithium', purpose: 'Full node: validates blocks, relays transactions, serves the API', node: 'Is the node' },
                     { binary: 'dilithium-cli', purpose: 'Wallet management, send transactions, check balances', node: 'Connects to a node API' },
                     { binary: 'dilithium-miner', purpose: 'CPU miner with multi-threading', node: 'Embeds one automatically' },
                     { binary: 'dilithium-gpu-miner', purpose: 'Rust+CUDA GPU miner (recommended for GPU mining)', node: 'Connects to a node' },
                     { binary: 'dilithium-cpu-gpu-miner', purpose: 'Go hybrid CPU/GPU miner (pre-built runs CPU, build with CUDA for GPU)', node: 'Embeds one automatically' },
-                    { binary: 'Web Miner (WASM)', purpose: 'Browser-based miner — mine DLT at miner.dilithiumcoin.com, no install needed', node: 'Connects to a node or pool' },
+                    { binary: 'Web Miner (WASM)', purpose: 'Browser-based miner at miner.dilithiumcoin.com, no install needed', node: 'Connects to a node or pool' },
                   ].map((row, i) => (
                     <tr key={row.binary} className={i % 2 === 0 ? 'bg-space-900/30' : ''}>
                       <td className="py-3 px-4 text-sm font-mono text-crystal-400 border-b border-space-800">{row.binary}</td>
@@ -185,7 +185,7 @@ export default function DocsPage() {
             </div>
             <div className="card-space p-4 mt-6 border-nebula-500/20">
               <p className="text-sm text-space-600">
-                <span className="text-nebula-400 font-mono font-bold">Important:</span> When you create a wallet, a <strong className="text-white">24-word recovery phrase</strong> is displayed once. Write it down and store it safely — it is the only way to restore your wallet. You can optionally set a passphrase to encrypt the private key on disk.
+                <span className="text-nebula-400 font-mono font-bold">Important:</span> When you create a wallet, a <strong className="text-white">24-word recovery phrase</strong> is displayed once. Write it down and store it safely. It is the only way to restore your wallet. You can optionally set a passphrase to encrypt the private key on disk.
               </p>
             </div>
             <div className="card-space p-4 mt-3 border-crystal-500/20">
@@ -195,7 +195,7 @@ export default function DocsPage() {
             </div>
             <div className="card-space p-4 mt-3 border-crystal-500/20">
               <p className="text-sm text-space-600">
-                <span className="text-crystal-400 font-mono font-bold">PWA wallet:</span> A progressive web app is also available at <a href="https://wallet.dilithiumcoin.com" className="text-crystal-400 hover:text-crystal-300 transition-colors font-mono">wallet.dilithiumcoin.com</a> — use it from any browser to create wallets, check balances, and send DLT without installing anything.
+                <span className="text-crystal-400 font-mono font-bold">PWA wallet:</span> A progressive web app is also available at <a href="https://wallet.dilithiumcoin.com" className="text-crystal-400 hover:text-crystal-300 transition-colors font-mono">wallet.dilithiumcoin.com</a>. Use it from any browser to create wallets, check balances, and send DLT without installing anything.
               </p>
             </div>
           </div>
@@ -342,7 +342,7 @@ export default function DocsPage() {
               GPU <span className="text-gradient-nebula">Mining</span>
             </h2>
             <p className="text-space-600 leading-relaxed mb-8">
-              GPU mining uses NVIDIA CUDA for massively parallel SHA-256 hashing — up to 100x faster than CPU mining.
+              GPU mining uses NVIDIA CUDA for massively parallel SHA-256 hashing, up to 100x faster than CPU mining.
               The Rust+CUDA miner is recommended for maximum performance.
             </p>
 
@@ -475,8 +475,8 @@ export default function DocsPage() {
               <div className="card-space p-4 border-nebula-500/20">
                 <p className="text-sm text-space-600">
                   <span className="text-nebula-400 font-mono font-bold">Troubleshooting:</span>{' '}
-                  &ldquo;GPU mining not available&rdquo; means the binary was built without CUDA — rebuild with <span className="font-mono text-crystal-400">make gpu</span>.{' '}
-                  &ldquo;No kernel image available&rdquo; means SM architecture mismatch — rebuild with the correct <span className="font-mono text-crystal-400">SM=</span> value.
+                  &ldquo;GPU mining not available&rdquo; means the binary was built without CUDA. Rebuild with <span className="font-mono text-crystal-400">make gpu</span>.{' '}
+                  &ldquo;No kernel image available&rdquo; means SM architecture mismatch. Rebuild with the correct <span className="font-mono text-crystal-400">SM=</span> value.
                 </p>
               </div>
             </div>
@@ -517,7 +517,7 @@ export default function DocsPage() {
               Web <span className="text-gradient-crystal">Miner</span>
             </h2>
             <p className="text-space-600 leading-relaxed mb-8">
-              Mine Dilithium directly in your browser — no download, no install. The web miner runs a WASM-compiled SHA-256 engine across multiple Web Worker threads, supporting both solo and pool mining.
+              Mine Dilithium directly in your browser. No download, no install. The web miner runs a WASM-compiled SHA-256 engine across multiple Web Worker threads, supporting both solo and pool mining.
             </p>
 
             <div className="space-y-6">
@@ -533,7 +533,7 @@ export default function DocsPage() {
                   <li>Enter your Dilithium wallet address in the <strong className="text-white">Address</strong> field</li>
                   <li>Choose <strong className="text-white">Solo</strong> (connects to a node) or <strong className="text-white">Pool</strong> (connects to a pool)</li>
                   <li>Set the thread count (defaults to all available CPU cores)</li>
-                  <li>Click <strong className="text-white">Start Mining</strong> — the browser mines continuously in the background</li>
+                  <li>Click <strong className="text-white">Start Mining</strong> and the browser mines continuously in the background</li>
                 </ol>
               </SectionCard>
 
@@ -596,7 +596,7 @@ export default function DocsPage() {
               <div className="card-space p-4 border-crystal-500/20">
                 <p className="text-sm text-space-600">
                   <span className="text-crystal-400 font-mono font-bold">Performance:</span>{' '}
-                  Browser-based WASM mining is slower than native binaries — expect roughly 5–20 MH/s depending on hardware. For serious mining, use the native CPU or GPU miners. The web miner is ideal for casual participation or testing without installing software.
+                  Browser-based WASM mining is slower than native binaries; expect roughly 5–20 MH/s depending on hardware. For serious mining, use the native CPU or GPU miners. The web miner is ideal for casual participation or testing without installing software.
                 </p>
               </div>
             </div>

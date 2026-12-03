@@ -31,7 +31,7 @@ const features = [
     label: 'Signing',
     value: 'Dilithium',
     unit: 'Mode3',
-    description: 'CRYSTALS-Dilithium post-quantum signatures — NIST standard, 192-bit quantum-safe security.',
+    description: 'CRYSTALS-Dilithium post-quantum signatures. NIST standard, 192-bit quantum-safe security.',
   },
   {
     label: 'Network',

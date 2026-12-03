@@ -26,12 +26,12 @@ export default function HeroSection() {
                 <span className="text-gradient-crystal">DILITHIUM</span>
               </h1>
               <p className="font-heading text-lg sm:text-xl text-crystal-600 tracking-widest uppercase mb-6">
-                Power the Next Frontier
+                Post-Quantum Cryptocurrency
               </p>
               <p className="text-space-600 text-base sm:text-lg max-w-xl leading-relaxed mb-8">
-                A <a href="/quantum-safe" className="text-crystal-400 hover:text-crystal-300 transition-colors">post-quantum cryptocurrency</a> built
-                from the ground up in Go. Every transaction is signed with CRYSTALS-Dilithium, the
-                NIST standard built to withstand quantum computers. Fixed supply. SHA-256 proof-of-work mining.
+                A proof-of-work cryptocurrency built from the ground up in Go.
+                Fixed supply. SHA-256 mining. <a href="/quantum-safe" className="text-crystal-400 hover:text-crystal-300 transition-colors">Post-quantum Dilithium signatures</a>.
+                No shortcuts, no compromise.
               </p>
             </div>
 

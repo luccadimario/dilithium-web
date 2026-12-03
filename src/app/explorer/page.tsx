@@ -704,7 +704,7 @@ function DifficultyPanel({ stats, statsHistory, blocks, onClose }: {
         {/* Hash target visualization */}
         <div className="mb-5">
           <div className="text-[10px] text-space-500 uppercase tracking-wider font-medium mb-2">
-            Hash Target — Required Leading Zero Bits
+            Hash Target: Required Leading Zero Bits
           </div>
           <div className="rounded-lg bg-space-900/50 border border-space-800/60 p-4">
             {/* Bit strip */}
@@ -926,7 +926,7 @@ function BlockTimePanel({ stats, blocks, onClose }: {
                   </svg>
                   <span className="text-white font-medium text-xs">Blocks too fast?</span>
                 </div>
-                <div className="text-[11px] text-space-400">Difficulty <span className="text-amber-400">increases</span> — miners need more leading zeros in the hash, making valid blocks harder to find. This slows block production back toward 60s.</div>
+                <div className="text-[11px] text-space-400">Difficulty <span className="text-amber-400">increases</span>: miners need more leading zeros in the hash, making valid blocks harder to find. This slows block production back toward 60s.</div>
               </div>
               <div className="p-3 rounded-lg bg-space-900/50 border border-space-800/40">
                 <div className="flex items-center gap-2 mb-1.5">
@@ -935,11 +935,11 @@ function BlockTimePanel({ stats, blocks, onClose }: {
                   </svg>
                   <span className="text-white font-medium text-xs">Blocks too slow?</span>
                 </div>
-                <div className="text-[11px] text-space-400">Difficulty <span className="text-green-400">decreases</span> — fewer leading zeros are required, making valid hashes easier to find. This speeds block production back toward 60s.</div>
+                <div className="text-[11px] text-space-400">Difficulty <span className="text-green-400">decreases</span>: fewer leading zeros are required, making valid hashes easier to find. This speeds block production back toward 60s.</div>
               </div>
             </div>
             <div>
-              <span className="text-green-400 font-medium">Why this matters for miners:</span> Per-block adjustment means new miners joining the network don&apos;t have to wait for a long epoch to see difficulty respond. If a large miner joins and blocks speed up, difficulty ramps immediately — keeping rewards fair and preventing any single miner from dominating block production during an adjustment window.
+              <span className="text-green-400 font-medium">Why this matters for miners:</span> Per-block adjustment means new miners joining the network don&apos;t have to wait for a long epoch to see difficulty respond. If a large miner joins and blocks speed up, difficulty ramps immediately, keeping rewards fair and preventing any single miner from dominating block production during an adjustment window.
             </div>
           </div>
         </div>

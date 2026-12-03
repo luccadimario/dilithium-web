@@ -1,7 +1,7 @@
 import type { Metadata } from 'next';
 
 export const metadata: Metadata = {
-  title: 'What Makes a Post-Quantum Cryptocurrency? — Dilithium (DLT)',
+  title: 'What Makes a Post-Quantum Cryptocurrency? | Dilithium (DLT)',
   description:
     'Quantum computers will break the ECDSA and RSA signatures most cryptocurrencies rely on. See how Dilithium uses NIST-standard CRYSTALS-Dilithium (ML-DSA) signatures to be a post-quantum cryptocurrency.',
   alternates: { canonical: '/quantum-safe' },

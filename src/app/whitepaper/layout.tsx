@@ -2,7 +2,7 @@ import type { Metadata } from 'next';
 
 export const metadata: Metadata = {
   alternates: { canonical: '/whitepaper' },
-  title: 'Technical Whitepaper — Dilithium (DLT) Cryptocurrency',
+  title: 'Whitepaper | Dilithium (DLT)',
   description:
     'The Dilithium technical whitepaper. Post-quantum CRYSTALS-Dilithium signatures, SHA-256 proof-of-work, Merkle tree block hashing, and 25M fixed supply.',
   keywords: [

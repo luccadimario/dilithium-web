@@ -2,7 +2,7 @@ import type { Metadata } from 'next';
 
 export const metadata: Metadata = {
   alternates: { canonical: '/explorer' },
-  title: 'Block Explorer — Dilithium (DLT) Cryptocurrency',
+  title: 'Block Explorer | Dilithium (DLT)',
   description:
     'Explore the Dilithium blockchain. View blocks, transactions, addresses, and network stats in real time.',
   keywords: [

@@ -2,7 +2,7 @@ import type { Metadata } from 'next';
 
 export const metadata: Metadata = {
   alternates: { canonical: '/docs' },
-  title: 'Documentation — Dilithium (DLT) Cryptocurrency',
+  title: 'Documentation | Dilithium (DLT)',
   description:
     'Get started with Dilithium cryptocurrency. Download the node, wallet, and miner. Learn how to mine DLT, send transactions, and run a full node.',
   keywords: [

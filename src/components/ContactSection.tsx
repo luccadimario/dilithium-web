@@ -27,7 +27,7 @@ export default function ContactSection() {
     e.preventDefault();
 
     const subject = encodeURIComponent(
-      `[Dilithium] ${formData.interest || 'Contact'} — ${formData.name}`
+      `[Dilithium] ${formData.interest || 'Contact'}: ${formData.name}`
     );
     const body = encodeURIComponent(
       `Name: ${formData.name}\nEmail: ${formData.email}\nInterest: ${formData.interest}\n\n${formData.message}`
