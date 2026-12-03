@@ -47,13 +47,13 @@ export default function Navigation() {
             </span>
           </a>
 
-          <div className="hidden md:flex items-center gap-8">
+          <div className="hidden xl:flex items-center gap-6">
             {navLinks.map((link) => (
               <a
                 key={link.href}
                 href={link.href}
                 {...(link.href.startsWith('http') ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
-                className="text-sm text-space-600 hover:text-crystal-400 transition-colors font-mono tracking-wide"
+                className="text-sm text-space-600 hover:text-crystal-400 transition-colors font-mono tracking-wide whitespace-nowrap"
               >
                 {link.label}
               </a>
@@ -62,7 +62,7 @@ export default function Navigation() {
               href={DISCORD_URL}
               target="_blank"
               rel="noopener noreferrer"
-              className="btn-secondary !py-2 !px-4 !text-xs"
+              className="btn-secondary !py-2 !px-4 !text-xs whitespace-nowrap"
             >
               Discord
             </a>
@@ -70,14 +70,14 @@ export default function Navigation() {
               href={GITHUB_URL}
               target="_blank"
               rel="noopener noreferrer"
-              className="btn-secondary !py-2 !px-4 !text-xs"
+              className="btn-secondary !py-2 !px-4 !text-xs whitespace-nowrap"
             >
               GitHub
             </a>
           </div>
 
           <button
-            className="md:hidden text-crystal-400 p-2"
+            className="xl:hidden text-crystal-400 p-2"
             onClick={() => setMobileOpen(!mobileOpen)}
             aria-label="Toggle menu"
           >
@@ -93,7 +93,7 @@ export default function Navigation() {
       </div>
 
       {mobileOpen && (
-        <div className="md:hidden bg-space-950/95 backdrop-blur-xl border-b border-crystal-500/10">
+        <div className="xl:hidden bg-space-950/95 backdrop-blur-xl border-b border-crystal-500/10">
           <div className="px-4 py-4 flex flex-col gap-3">
             {navLinks.map((link) => (
               <a
