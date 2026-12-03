@@ -14,7 +14,7 @@ const wagmiConfig = getDefaultConfig({
   ssr: true,
 });
 
-export default function ExchangeLayout({ children }: { children: React.ReactNode }) {
+export default function ExchangeProviders({ children }: { children: React.ReactNode }) {
   const [queryClient] = useState(() => new QueryClient());
 
   return (

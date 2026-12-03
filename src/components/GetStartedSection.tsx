@@ -18,9 +18,13 @@ const steps = [
   {
     number: '01',
     title: 'Download',
-    description: 'Download pre-built binaries for your platform from GitHub Releases.',
+    description: 'From GitHub Releases, download the node (dilithium-<platform>), dilithium-cli and dilithium-miner for your platform into one folder. On macOS or Linux, make them runnable and give them short names:',
     hasDownload: true,
-    commands: [] as string[],
+    commands: [
+      'chmod +x dilithium-*',
+      'for f in dilithium-*-*64; do mv "$f" "${f%-*-*}"; done',
+      'xattr -d com.apple.quarantine dilithium* 2>/dev/null  # macOS only',
+    ],
   },
   {
     number: '02',
@@ -32,11 +36,9 @@ const steps = [
   {
     number: '03',
     title: 'Run a Node or Start Mining',
-    description: 'Run a standalone node, CPU mine, or GPU mine with NVIDIA CUDA for up to 100x faster hashing. No install required? Use the Web Miner at miner.dilithiumcoin.com to mine directly in your browser.',
+    description: 'The miner starts its own node, finds the network and syncs the chain (the first sync takes a while), then mines to your address. Set --threads to how many CPU cores to use. NVIDIA GPU mining is covered in the docs. No install? Use the Web Miner to mine in your browser.',
     commands: [
-      './dilithium --port 1701 --api-port 8001',
-      './dilithium-miner --miner <your-address>',
-      './dilithium-gpu-miner --address <your-address>',
+      './dilithium-miner --miner <your-address> --threads 4',
     ],
     hasDocsLink: true,
     hasWebMinerLink: true,
@@ -45,7 +47,7 @@ const steps = [
     number: '04',
     title: 'Send DLT',
     description: 'Transfer Dilithium to any address on the network.',
-    commands: ['./dilithium-cli send --to <address> --amount 10'],
+    commands: ['./dilithium-cli send <address> 10'],
   },
 ];
 
@@ -108,6 +110,20 @@ export default function GetStartedSection() {
                       ))}
                     </div>
 
+                    {step.commands.length > 0 && (
+                      <div className="space-y-2">
+                        {step.commands.map((cmd, i) => (
+                          <div
+                            key={i}
+                            className="bg-space-950 border border-space-700 rounded-lg px-4 py-2 font-mono text-sm text-crystal-400 overflow-x-auto whitespace-nowrap"
+                          >
+                            <span className="text-nebula-500 mr-2">$</span>
+                            {cmd}
+                          </div>
+                        ))}
+                      </div>
+                    )}
+
                     <div>
                       <button
                         onClick={() => setShowSource(!showSource)}
@@ -136,7 +152,7 @@ export default function GetStartedSection() {
                             <div className="mt-2 space-y-2">
                               {[
                                 'git clone https://github.com/luccadimario/dilithiumcoin.git',
-                                'cd dilithiumcoin && go build .',
+                                'cd dilithiumcoin && go build -o dilithium . && go build -o dilithium-cli ./cmd/dilithium-cli && go build -o dilithium-miner ./cmd/dilithium-miner',
                               ].map((cmd, i) => (
                                 <div
                                   key={i}

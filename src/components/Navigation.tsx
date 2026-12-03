@@ -2,6 +2,7 @@
 
 import { useState, useEffect } from 'react';
 import clsx from 'clsx';
+import { DISCORD_URL, GITHUB_URL } from './links';
 
 const navLinks = [
   { label: 'About', href: '/#about' },
@@ -11,7 +12,7 @@ const navLinks = [
   { label: 'Whitepaper', href: '/whitepaper' },
   { label: 'Explorer', href: '/explorer' },
   { label: 'Wallet', href: 'https://wallet.dilithiumcoin.com' },
-  { label: 'Exchange', href: 'https://exchange.dilithiumcoin.com' },
+  { label: 'Buy DLT', href: '/exchange' },
   { label: 'Web Miner', href: 'https://miner.dilithiumcoin.com' },
 ];
 
@@ -58,7 +59,15 @@ export default function Navigation() {
               </a>
             ))}
             <a
-              href="https://github.com/luccadimario/dilithiumcoin"
+              href={DISCORD_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="btn-secondary !py-2 !px-4 !text-xs"
+            >
+              Discord
+            </a>
+            <a
+              href={GITHUB_URL}
               target="_blank"
               rel="noopener noreferrer"
               className="btn-secondary !py-2 !px-4 !text-xs"
@@ -98,7 +107,15 @@ export default function Navigation() {
               </a>
             ))}
             <a
-              href="https://github.com/luccadimario/dilithiumcoin"
+              href={DISCORD_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="btn-secondary !py-2 !px-4 !text-xs w-fit"
+            >
+              Discord
+            </a>
+            <a
+              href={GITHUB_URL}
               target="_blank"
               rel="noopener noreferrer"
               className="btn-secondary !py-2 !px-4 !text-xs w-fit"

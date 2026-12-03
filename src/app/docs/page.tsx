@@ -4,6 +4,7 @@ import Navigation from '@/components/Navigation';
 import Footer from '@/components/Footer';
 import StarfieldBackground from '@/components/StarfieldBackground';
 import { useReveal } from '@/components/useReveal';
+import { DISCORD_URL } from '@/components/links';
 
 const RELEASES_URL = 'https://github.com/luccadimario/dilithiumcoin/releases/latest';
 
@@ -68,6 +69,9 @@ export default function DocsPage() {
               </a>
               <a href="https://github.com/luccadimario/dilithiumcoin" target="_blank" rel="noopener noreferrer" className="btn-secondary">
                 View Source
+              </a>
+              <a href={DISCORD_URL} target="_blank" rel="noopener noreferrer" className="btn-secondary">
+                Get Help on Discord
               </a>
             </div>
           </div>
@@ -144,8 +148,10 @@ export default function DocsPage() {
               </table>
             </div>
 
-            <div className="mt-6">
-              <CodeBlock label="Make binaries executable (macOS / Linux)">chmod +x dilithium*</CodeBlock>
+            <div className="mt-6 space-y-3">
+              <CodeBlock label="Make binaries executable (macOS / Linux)">chmod +x dilithium-*</CodeBlock>
+              <CodeBlock label="Give them short names (dilithium-cli-darwin-arm64 → dilithium-cli, etc.)">{'for f in dilithium-*-*64; do mv "$f" "${f%-*-*}"; done'}</CodeBlock>
+              <CodeBlock label="macOS only: allow the downloaded binaries to run">xattr -d com.apple.quarantine dilithium*</CodeBlock>
             </div>
           </div>
         </section>
@@ -617,8 +623,8 @@ export default function DocsPage() {
                     { cmd: 'wallet export', desc: 'Export wallet private key' },
                     { cmd: 'address', desc: 'Show your wallet address' },
                     { cmd: 'balance', desc: 'Check wallet balance' },
-                    { cmd: 'send --to <addr> --amount N', desc: 'Send DLT to an address' },
-                    { cmd: 'send --to <addr> --amount N --fee F', desc: 'Send DLT with a custom fee (min: 0.0001 DLT)' },
+                    { cmd: 'send <addr> <amount>', desc: 'Send DLT to an address' },
+                    { cmd: 'send <addr> <amount> --fee F', desc: 'Send DLT with a custom fee (min: 0.0001 DLT)' },
                     { cmd: 'tx sign [flags]', desc: 'Sign a transaction' },
                     { cmd: 'status', desc: 'Show node status' },
                     { cmd: 'peers', desc: 'List connected peers' },
@@ -685,7 +691,7 @@ export default function DocsPage() {
               <CodeBlock label="Explorer stats (hashrate, supply, etc.)">curl http://localhost:8001/stats</CodeBlock>
               <CodeBlock label="Look up an address">{'curl http://localhost:8001/explorer/address?addr=YOUR_ADDRESS'}</CodeBlock>
               <CodeBlock label="Get a specific block">curl http://localhost:8001/block?index=100</CodeBlock>
-              <CodeBlock label="Send with fee">{'./dilithium-cli send --to <address> --amount 10 --fee 0.0001'}</CodeBlock>
+              <CodeBlock label="Send with fee">{'./dilithium-cli send <address> 10 --fee 0.0001'}</CodeBlock>
               <CodeBlock label="View mempool">curl http://localhost:8001/mempool</CodeBlock>
             </div>
           </div>

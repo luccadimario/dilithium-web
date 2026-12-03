@@ -1,7 +1,9 @@
 'use client';
 
+import { DISCORD_URL, GITHUB_URL } from './links';
+
 const resourceLinks = [
-  { label: 'GitHub', href: 'https://github.com/luccadimario/dilithiumcoin' },
+  { label: 'GitHub', href: GITHUB_URL },
   { label: 'Documentation', href: '/docs' },
   { label: 'Block Explorer', href: '/explorer' },
   { label: 'Whitepaper', href: '/whitepaper' },
@@ -10,10 +12,8 @@ const resourceLinks = [
 ];
 
 const communityLinks = [
-  { label: 'Discord', href: '#' },
-  { label: 'Twitter / X', href: '#' },
-  { label: 'Reddit', href: '#' },
-  { label: 'Telegram', href: '#' },
+  { label: 'Discord', href: DISCORD_URL },
+  { label: 'GitHub', href: GITHUB_URL },
 ];
 
 export default function Footer() {
@@ -54,6 +54,7 @@ export default function Footer() {
                 <li key={link.label}>
                   <a
                     href={link.href}
+                    {...(link.href.startsWith('http') ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
                     className="text-space-600 hover:text-crystal-400 transition-colors text-sm"
                   >
                     {link.label}
@@ -73,6 +74,7 @@ export default function Footer() {
                 <li key={link.label}>
                   <a
                     href={link.href}
+                    {...(link.href.startsWith('http') ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
                     className="text-space-600 hover:text-crystal-400 transition-colors text-sm"
                   >
                     {link.label}
