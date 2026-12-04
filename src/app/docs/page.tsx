@@ -5,6 +5,7 @@ import Footer from '@/components/Footer';
 import StarfieldBackground from '@/components/StarfieldBackground';
 import { useReveal } from '@/components/useReveal';
 import { DISCORD_URL } from '@/components/links';
+import { BUNDLES } from '@/components/downloads';
 
 const RELEASES_URL = 'https://github.com/luccadimario/dilithiumcoin/releases/latest';
 
@@ -113,11 +114,10 @@ export default function DocsPage() {
               <span className="text-gradient-crystal">Overview</span>
             </h2>
             <p className="text-space-600 leading-relaxed mb-8">
-              Dilithium ships as a set of standalone binaries, packaged in one bundle per platform. Download yours from{' '}
+              Dilithium ships as a set of standalone binaries, packaged in one download per platform (buttons below). Everything is also on{' '}
               <a href={RELEASES_URL} target="_blank" rel="noopener noreferrer" className="text-crystal-400 hover:underline">
                 GitHub Releases
-              </a>{' '}
-              and unpack it.
+              </a>.
             </p>
 
             <div className="overflow-x-auto">
@@ -150,11 +150,25 @@ export default function DocsPage() {
 
             <div className="mt-6 space-y-3">
               <p className="text-space-600 text-sm">
-                Easiest: download the bundle for your platform (<span className="font-mono text-crystal-400">dilithium-&lt;version&gt;-macos-arm64.tar.gz</span>,{' '}
-                <span className="font-mono text-crystal-400">-linux-amd64.tar.gz</span>, <span className="font-mono text-crystal-400">-linux-arm64.tar.gz</span>,{' '}
-                <span className="font-mono text-crystal-400">-windows-amd64.zip</span>, …). It unpacks to a folder with all the binaries above under their short names, ready to run.
+                Easiest: download the bundle for your platform. It unpacks to a folder with{' '}
+                <span className="font-mono text-crystal-400">dilithium</span>, <span className="font-mono text-crystal-400">dilithium-cli</span>,{' '}
+                <span className="font-mono text-crystal-400">dilithium-miner</span> and <span className="font-mono text-crystal-400">dilithium-cpu-gpu-miner</span>, ready to run.
               </p>
-              <CodeBlock label="Unpack a bundle">tar xzf dilithium-*-macos-arm64.tar.gz &amp;&amp; cd dilithium-*-macos-arm64</CodeBlock>
+              <div className="flex flex-wrap gap-2">
+                {BUNDLES.map((b) => (
+                  <a
+                    key={b.file}
+                    href={b.href}
+                    className="inline-flex items-center gap-2 px-4 py-2.5 rounded-lg bg-crystal-500/10 border border-crystal-500/30 text-crystal-400 hover:bg-crystal-500/20 hover:border-crystal-500/50 transition-all text-sm font-medium"
+                  >
+                    <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
+                      <path strokeLinecap="round" strokeLinejoin="round" d="M4 16v2a2 2 0 002 2h12a2 2 0 002-2v-2M7 10l5 5m0 0l5-5m-5 5V3" />
+                    </svg>
+                    {b.label}
+                  </a>
+                ))}
+              </div>
+              <CodeBlock label="Unpack it (macOS example; on Windows, right-click the .zip and Extract All)">tar xzf dilithium-macos-arm64.tar.gz &amp;&amp; cd dilithium-macos-arm64</CodeBlock>
               <CodeBlock label="macOS only, once: allow the downloaded files to run">xattr -dr com.apple.quarantine .</CodeBlock>
               <p className="text-space-600 text-sm pt-2">
                 Prefer individual files? Each binary is also in the release on its own (e.g. <span className="font-mono text-crystal-400">dilithium-cli-darwin-arm64</span>). Keep the miner in the same folder as the node, then:

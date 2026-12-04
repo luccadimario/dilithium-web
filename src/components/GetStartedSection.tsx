@@ -3,25 +3,19 @@
 import { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { useReveal } from './useReveal';
+import { BUNDLES } from './downloads';
 
 const RELEASES_URL = 'https://github.com/luccadimario/dilithiumcoin/releases/latest';
 
-const platforms = [
-  { label: 'macOS (Apple Silicon)', suffix: 'darwin-arm64' },
-  { label: 'macOS (Intel)', suffix: 'darwin-amd64' },
-  { label: 'Linux x86_64', suffix: 'linux-amd64' },
-  { label: 'Linux ARM64', suffix: 'linux-arm64' },
-  { label: 'Windows x86_64', suffix: 'windows-amd64', ext: '.exe' },
-];
 
 const steps = [
   {
     number: '01',
     title: 'Download',
-    description: 'Grab the bundle for your platform from GitHub Releases (for example dilithium-4.4.2-macos-arm64.tar.gz, or the .zip on Windows). It unpacks to a folder with the node, wallet CLI and miner, ready to run. Open a terminal in that folder for the next steps.',
+    description: 'Pick your platform. You get one file that unpacks to a folder with the node, wallet CLI and miner, ready to run. Open a terminal in that folder for the next steps (on macOS, for example):',
     hasDownload: true,
     commands: [
-      'tar xzf dilithium-*-macos-arm64.tar.gz && cd dilithium-*-macos-arm64',
+      'tar xzf dilithium-macos-arm64.tar.gz && cd dilithium-macos-arm64',
       'xattr -dr com.apple.quarantine .   # macOS only, once',
     ],
   },
@@ -86,28 +80,28 @@ export default function GetStartedSection() {
 
                 {'hasDownload' in step && step.hasDownload ? (
                   <div className="space-y-4">
+                    <div className="flex flex-wrap gap-2">
+                      {BUNDLES.map((b) => (
+                        <a
+                          key={b.file}
+                          href={b.href}
+                          className="inline-flex items-center gap-2 px-4 py-2.5 rounded-lg bg-crystal-500/10 border border-crystal-500/30 text-crystal-400 hover:bg-crystal-500/20 hover:border-crystal-500/50 transition-all text-sm font-medium"
+                        >
+                          <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
+                            <path strokeLinecap="round" strokeLinejoin="round" d="M4 16v2a2 2 0 002 2h12a2 2 0 002-2v-2M7 10l5 5m0 0l5-5m-5 5V3" />
+                          </svg>
+                          {b.label}
+                        </a>
+                      ))}
+                    </div>
                     <a
                       href={RELEASES_URL}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="inline-flex items-center gap-2 px-5 py-2.5 rounded-lg bg-crystal-500/10 border border-crystal-500/30 text-crystal-400 hover:bg-crystal-500/20 hover:border-crystal-500/50 transition-all text-sm font-medium"
+                      className="inline-block text-space-500 hover:text-crystal-400 text-xs transition-colors"
                     >
-                      <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
-                        <path strokeLinecap="round" strokeLinejoin="round" d="M4 16v2a2 2 0 002 2h12a2 2 0 002-2v-2M7 10l5 5m0 0l5-5m-5 5V3" />
-                      </svg>
-                      Download from GitHub Releases
+                      All files and individual binaries on GitHub Releases →
                     </a>
-
-                    <div className="flex flex-wrap gap-2">
-                      {platforms.map((p) => (
-                        <span
-                          key={p.suffix}
-                          className="inline-block px-2.5 py-1 rounded text-xs font-mono bg-space-800 border border-space-700 text-space-500"
-                        >
-                          {p.label}
-                        </span>
-                      ))}
-                    </div>
 
                     {step.commands.length > 0 && (
                       <div className="space-y-2">
