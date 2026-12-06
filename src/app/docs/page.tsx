@@ -33,11 +33,28 @@ function SectionCard({ title, children, accent = 'crystal' }: { title: string; c
   );
 }
 
+const UNIT_FILE = `[Unit]
+Description=Dilithium miner
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+User=YOUR_USER
+WorkingDirectory=/home/YOUR_USER/dilithium-linux-amd64
+ExecStart=/home/YOUR_USER/dilithium-linux-amd64/dilithium-miner --miner YOUR_ADDRESS --threads 4
+Restart=always
+RestartSec=10
+Nice=10
+
+[Install]
+WantedBy=multi-user.target`;
+
 export default function DocsPage() {
   const overview = useReveal();
   const wallet = useReveal();
   const nodes = useReveal();
   const mining = useReveal();
+  const keepRunning = useReveal();
   const gpu = useReveal();
   const pool = useReveal();
   const webMiner = useReveal();
@@ -86,6 +103,7 @@ export default function DocsPage() {
                 { label: 'Wallet', href: '#wallet' },
                 { label: 'Nodes', href: '#nodes' },
                 { label: 'CPU Mining', href: '#mining' },
+                { label: 'Keep It Running', href: '#keep-running' },
                 { label: 'GPU Mining', href: '#gpu-mining' },
                 { label: 'Pool Mining', href: '#pool-mining' },
                 { label: 'Web Miner', href: '#web-miner' },
@@ -342,6 +360,65 @@ export default function DocsPage() {
                   </tbody>
                 </table>
               </div>
+            </div>
+          </div>
+        </section>
+
+        {/* Keep It Running */}
+        <section id="keep-running" className="py-16 sm:py-20">
+          <div
+            ref={keepRunning.ref}
+            className={`max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 reveal ${keepRunning.visible ? 'visible' : ''}`}
+          >
+            <h2 className="font-heading text-3xl sm:text-4xl font-bold tracking-wider mb-4">
+              Keep It <span className="text-gradient-crystal">Running</span>
+            </h2>
+            <p className="text-space-600 leading-relaxed mb-8">
+              The miner and its node run in the terminal you start them from. If your computer sleeps, they pause and
+              pick back up on their own when it wakes (the node reconnects and catches up within a minute or so).
+              Closing the terminal, or losing an SSH connection, stops them. Pick the setup that fits your machine.
+            </p>
+
+            <div className="space-y-6">
+              <SectionCard title="Laptop or Desktop">
+                <p className="text-space-600 text-sm mb-4">
+                  Leave the terminal window open while you mine. On macOS, put <span className="font-mono text-crystal-400">caffeinate -i</span> in
+                  front of the command to keep the Mac awake while the miner runs. On Windows, set sleep to &ldquo;Never&rdquo; while plugged in
+                  (Settings, System, Power).
+                </p>
+                <CodeBlock label="macOS: mine without the Mac going to sleep">caffeinate -i ./dilithium-miner --miner YOUR_ADDRESS --threads 4</CodeBlock>
+              </SectionCard>
+
+              <SectionCard title="Server over SSH (tmux)">
+                <p className="text-space-600 text-sm mb-4">
+                  Start the miner inside <span className="font-mono text-crystal-400">tmux</span> (or <span className="font-mono text-crystal-400">screen</span>)
+                  so it keeps running after you disconnect.
+                </p>
+                <div className="space-y-3">
+                  <CodeBlock label="Open a session that survives disconnects">tmux new -s dilithium</CodeBlock>
+                  <CodeBlock label="Start mining inside it">./dilithium-miner --miner YOUR_ADDRESS --threads 4</CodeBlock>
+                  <CodeBlock label="Leave it running: press Ctrl-B, then D. Come back later with">tmux attach -t dilithium</CodeBlock>
+                </div>
+              </SectionCard>
+
+              <SectionCard title="Always-On Machines (systemd)">
+                <p className="text-space-600 text-sm mb-4">
+                  On a Linux server or Raspberry Pi, run the miner as a service: it starts at boot and restarts itself if it ever
+                  stops. Replace <span className="font-mono text-crystal-400">YOUR_USER</span>, the folder (use{' '}
+                  <span className="font-mono text-crystal-400">dilithium-linux-arm64</span> on a Pi) and{' '}
+                  <span className="font-mono text-crystal-400">YOUR_ADDRESS</span>, and save it as{' '}
+                  <span className="font-mono text-crystal-400">/etc/systemd/system/dilithium-miner.service</span>:
+                </p>
+                <pre className="bg-space-950 border border-space-700 rounded-lg px-4 py-3 font-mono text-sm text-crystal-400 overflow-x-auto mb-4">{UNIT_FILE}</pre>
+                <div className="space-y-3">
+                  <CodeBlock label="Start it now and at every boot">sudo systemctl enable --now dilithium-miner</CodeBlock>
+                  <CodeBlock label="Watch its output">journalctl -u dilithium-miner -f</CodeBlock>
+                </div>
+                <p className="text-space-600 text-sm mt-4">
+                  On a Raspberry Pi, keep an eye on temperature (<span className="font-mono text-crystal-400">vcgencmd measure_temp</span>) and use
+                  fewer threads if it runs hot.
+                </p>
+              </SectionCard>
             </div>
           </div>
         </section>
