@@ -41,7 +41,7 @@ Wants=network-online.target
 [Service]
 User=YOUR_USER
 WorkingDirectory=/home/YOUR_USER/dilithium-linux-amd64
-ExecStart=/home/YOUR_USER/dilithium-linux-amd64/dilithium-miner --miner YOUR_ADDRESS --threads 4
+ExecStart=/home/YOUR_USER/dilithium-linux-amd64/dilithium-cpu-gpu-miner --address YOUR_ADDRESS --threads 4
 Restart=always
 RestartSec=10
 Nice=10
@@ -151,9 +151,9 @@ export default function DocsPage() {
                   {[
                     { binary: 'dilithium', purpose: 'Full node: validates blocks, relays transactions, serves the API', node: 'Is the node' },
                     { binary: 'dilithium-cli', purpose: 'Wallet management, send transactions, check balances', node: 'Connects to a node API' },
-                    { binary: 'dilithium-miner', purpose: 'CPU miner with multi-threading', node: 'Embeds one automatically' },
+                    { binary: 'dilithium-cpu-gpu-miner', purpose: 'Fast CPU miner (recommended). Build it with CUDA for GPU mining', node: 'Embeds one automatically' },
+                    { binary: 'dilithium-miner', purpose: 'Simple reference CPU miner (much slower)', node: 'Embeds one automatically' },
                     { binary: 'dilithium-gpu-miner', purpose: 'Rust+CUDA GPU miner (recommended for GPU mining)', node: 'Connects to a node' },
-                    { binary: 'dilithium-cpu-gpu-miner', purpose: 'Go hybrid CPU/GPU miner (pre-built runs CPU, build with CUDA for GPU)', node: 'Embeds one automatically' },
                     { binary: 'Web Miner (WASM)', purpose: 'Browser-based miner at miner.dilithiumcoin.com, no install needed', node: 'Connects to a node or pool' },
                   ].map((row, i) => (
                     <tr key={row.binary} className={i % 2 === 0 ? 'bg-space-900/30' : ''}>
@@ -264,7 +264,7 @@ export default function DocsPage() {
                   start an embedded node when you don&apos;t specify <span className="font-mono text-crystal-400">--node</span>. Just place the <span className="font-mono text-crystal-400">dilithium</span> binary
                   in the same directory as the miner.
                 </p>
-                <CodeBlock>./dilithium-miner --miner YOUR_ADDRESS</CodeBlock>
+                <CodeBlock>./dilithium-cpu-gpu-miner --address YOUR_ADDRESS</CodeBlock>
               </SectionCard>
 
               <SectionCard title="External Node">
@@ -272,7 +272,7 @@ export default function DocsPage() {
                   Point any miner at an existing node&apos;s API. Useful when you want to run the node and miner separately, or mine against a remote node.
                 </p>
                 <div className="space-y-3">
-                  <CodeBlock label="Miner connecting to local node">./dilithium-miner --node http://localhost:8001 --miner YOUR_ADDRESS</CodeBlock>
+                  <CodeBlock label="Miner connecting to local node">./dilithium-cpu-gpu-miner --no-node --node http://localhost:8001 --address YOUR_ADDRESS</CodeBlock>
                   <CodeBlock label="GPU miner connecting to remote node">./dilithium-gpu-miner --node http://your-node:8001 --address YOUR_ADDRESS</CodeBlock>
                 </div>
               </SectionCard>
@@ -320,16 +320,18 @@ export default function DocsPage() {
               CPU <span className="text-gradient-crystal">Mining</span>
             </h2>
             <p className="text-space-600 leading-relaxed mb-8">
-              The standard miner uses multi-threaded SHA-256 proof-of-work on your CPU.
-              It automatically starts an embedded node unless you point it at an existing one.
+              Use <span className="font-mono text-crystal-400">dilithium-cpu-gpu-miner</span>: it is the fast CPU miner (about 18x faster than the simple
+              <span className="font-mono text-crystal-400"> dilithium-miner</span>). It starts an embedded node unless you point it at an existing one,
+              and prints its hashrate as it runs.
             </p>
 
             <div className="space-y-6">
               <SectionCard title="Quick Start">
                 <div className="space-y-3">
-                  <CodeBlock label="Solo mine (embedded node, auto-detect wallet)">./dilithium-miner --miner YOUR_ADDRESS</CodeBlock>
-                  <CodeBlock label="Multi-threaded (use 8 CPU threads)">./dilithium-miner --miner YOUR_ADDRESS --threads 8</CodeBlock>
-                  <CodeBlock label="Mine against an existing node">./dilithium-miner --node http://localhost:8001 --miner YOUR_ADDRESS --no-node</CodeBlock>
+                  <CodeBlock label="Solo mine (embedded node)">./dilithium-cpu-gpu-miner --address YOUR_ADDRESS</CodeBlock>
+                  <CodeBlock label="Choose how many CPU threads to use">./dilithium-cpu-gpu-miner --address YOUR_ADDRESS --threads 8</CodeBlock>
+                  <CodeBlock label="Mine against an existing node">./dilithium-cpu-gpu-miner --no-node --node http://localhost:8001 --address YOUR_ADDRESS</CodeBlock>
+                  <CodeBlock label="Measure your hashrate">./dilithium-cpu-gpu-miner --benchmark</CodeBlock>
                 </div>
               </SectionCard>
 
@@ -386,7 +388,7 @@ export default function DocsPage() {
                   front of the command to keep the Mac awake while the miner runs. On Windows, set sleep to &ldquo;Never&rdquo; while plugged in
                   (Settings, System, Power).
                 </p>
-                <CodeBlock label="macOS: mine without the Mac going to sleep">caffeinate -i ./dilithium-miner --miner YOUR_ADDRESS --threads 4</CodeBlock>
+                <CodeBlock label="macOS: mine without the Mac going to sleep">caffeinate -i ./dilithium-cpu-gpu-miner --address YOUR_ADDRESS --threads 4</CodeBlock>
               </SectionCard>
 
               <SectionCard title="Server over SSH (tmux)">
@@ -396,7 +398,7 @@ export default function DocsPage() {
                 </p>
                 <div className="space-y-3">
                   <CodeBlock label="Open a session that survives disconnects">tmux new -s dilithium</CodeBlock>
-                  <CodeBlock label="Start mining inside it">./dilithium-miner --miner YOUR_ADDRESS --threads 4</CodeBlock>
+                  <CodeBlock label="Start mining inside it">./dilithium-cpu-gpu-miner --address YOUR_ADDRESS --threads 4</CodeBlock>
                   <CodeBlock label="Leave it running: press Ctrl-B, then D. Come back later with">tmux attach -t dilithium</CodeBlock>
                 </div>
               </SectionCard>
@@ -452,7 +454,7 @@ export default function DocsPage() {
                 </div>
               </SectionCard>
 
-              <SectionCard title="Alternative: Go CPU/GPU Hybrid Miner" accent="nebula">
+              <SectionCard title="Go CPU/GPU Miner with CUDA" accent="nebula">
                 <p className="text-space-600 text-sm mb-4">
                   The <span className="font-mono text-crystal-400">dilithium-cpu-gpu-miner</span> runs in optimized CPU mode out of the box.
                   For GPU acceleration, copy <span className="font-mono text-crystal-400">cmd/dilithium-cpu-gpu-miner/</span> to your GPU machine and build with CUDA.
@@ -510,10 +512,9 @@ export default function DocsPage() {
                     </thead>
                     <tbody>
                       {[
-                        { hw: 'Apple M4 (10 threads)', mode: 'CPU', rate: '~180 MH/s' },
-                        { hw: 'Intel i7 (8 threads)', mode: 'CPU', rate: '~80 MH/s' },
-                        { hw: 'RTX 3080', mode: 'GPU', rate: '~1,400 MH/s' },
-                        { hw: 'RTX 4090', mode: 'GPU', rate: '~5,000 MH/s' },
+                        { hw: 'Apple M2 (8 threads)', mode: 'CPU, dilithium-cpu-gpu-miner', rate: '~92 MH/s' },
+                        { hw: 'Raspberry Pi 5 (4 threads)', mode: 'CPU, dilithium-cpu-gpu-miner', rate: '~21 MH/s' },
+                        { hw: 'Apple M2 (4 threads)', mode: 'CPU, dilithium-miner', rate: '~5 MH/s' },
                       ].map((row, i) => (
                         <tr key={row.hw} className={i % 2 === 0 ? 'bg-space-900/30' : ''}>
                           <td className="py-2 px-4 text-sm text-white border-b border-space-800">{row.hw}</td>
@@ -525,7 +526,7 @@ export default function DocsPage() {
                   </table>
                 </div>
                 <p className="text-space-600 text-sm mt-3">
-                  Run <span className="font-mono text-crystal-400">./dilithium-cpu-gpu-miner --benchmark</span> to measure your CPU hardware.
+                  Measured with v4.4.2. Run <span className="font-mono text-crystal-400">./dilithium-cpu-gpu-miner --benchmark</span> to measure your own hardware. GPU figures depend on the card and build; post yours in the Discord.
                 </p>
               </div>
 

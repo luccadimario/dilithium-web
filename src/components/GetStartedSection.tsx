@@ -31,7 +31,7 @@ const steps = [
     title: 'Run a Node or Start Mining',
     description: 'The miner starts its own node, finds the network and syncs the chain (the first sync takes a while), then mines to your address. Set --threads to how many CPU cores to use. Keep the terminal open while it runs; the docs show how to keep it going on a server. NVIDIA GPU mining is covered there too. No install? Use the Web Miner to mine in your browser.',
     commands: [
-      './dilithium-miner --miner <your-address> --threads 4',
+      './dilithium-cpu-gpu-miner --address <your-address> --threads 4',
     ],
     hasDocsLink: true,
     hasWebMinerLink: true,

@@ -7,6 +7,7 @@ const resourceLinks = [
   { label: 'Documentation', href: '/docs' },
   { label: 'Block Explorer', href: '/explorer' },
   { label: 'Whitepaper', href: '/whitepaper' },
+  { label: 'Launch & Distribution', href: '/distribution' },
   { label: 'Wallet App', href: 'https://wallet.dilithiumcoin.com' },
   { label: 'Web Miner', href: 'https://miner.dilithiumcoin.com' },
 ];

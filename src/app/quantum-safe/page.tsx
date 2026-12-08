@@ -22,7 +22,7 @@ const timelineEvents = [
   { year: '2016', title: 'NIST PQC Competition Begins', description: 'NIST launches a multi-year process to evaluate and standardize post-quantum cryptographic algorithms.' },
   { year: '2022', title: 'CRYSTALS-Dilithium Selected', description: 'After three rounds of evaluation, NIST selects CRYSTALS-Dilithium as the primary standard for digital signatures.' },
   { year: '2024', title: 'FIPS 204 Published', description: 'CRYSTALS-Dilithium is formally standardized as FIPS 204 (ML-DSA), ready for production deployment worldwide.' },
-  { year: '2025', title: 'Dilithium Coin Launches', description: 'DLT launches with CRYSTALS-Dilithium Mode3 signatures from day one, quantum-safe before quantum computers arrive.' },
+  { year: '2026', title: 'Dilithium Coin Launches', description: 'DLT launches in February 2026 with CRYSTALS-Dilithium Mode3 signatures from day one, quantum-safe before quantum computers arrive.' },
 ];
 
 export default function QuantumSafePage() {
