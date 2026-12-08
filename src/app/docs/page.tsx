@@ -335,6 +335,32 @@ export default function DocsPage() {
                 </div>
               </SectionCard>
 
+              <div className="card-space p-5 border-nebula-500/30" id="mining-address">
+                <h4 className="font-heading text-sm font-semibold text-white tracking-wider uppercase mb-3">Your mining address</h4>
+                <p className="text-sm text-space-600 leading-relaxed mb-3">
+                  The wallet shows your address as <span className="font-mono text-crystal-400">dlt1</span> + 40 characters + a 4-character checksum.
+                  The same address also has a raw form: just the 40 characters in the middle, without <span className="font-mono text-crystal-400">dlt1</span> and the last 4.
+                </p>
+                <ul className="text-sm text-space-600 leading-relaxed list-disc pl-5 space-y-1 mb-3">
+                  <li><strong className="text-white">Miners v4.4.3 and newer:</strong> either form works; they always pay the raw form.</li>
+                  <li>
+                    <strong className="text-white">Miners older than v4.4.3: use the raw form.</strong> Rewards they pay to the{' '}
+                    <span className="font-mono text-crystal-400">dlt1</span> form are recorded under that text and cannot be spent.
+                    Upgrading is the simplest fix.
+                  </li>
+                </ul>
+<pre className="bg-space-950 border border-space-700 rounded-lg px-4 py-3 font-mono text-xs sm:text-sm text-crystal-400 overflow-x-auto">
+{`dlt1 6a4b8a3449e175a458968c17fcd1056e425fd117 2bc1   <- what the wallet shows (no spaces)
+     6a4b8a3449e175a458968c17fcd1056e425fd117        <- raw form`}
+                </pre>
+                <p className="text-sm text-space-600 mt-3">
+                  From v4.5.0, <span className="font-mono text-crystal-400">dilithium-cli address --raw</span> prints the raw form directly.
+                </p>
+                <p className="text-xs text-space-500 mt-3">
+                  Rewards already paid to a dlt1 address will become spendable with the v4.5.0 network upgrade.
+                </p>
+              </div>
+
               <div className="overflow-x-auto">
                 <h4 className="font-heading text-sm font-semibold text-white tracking-wider uppercase mb-3">Miner Flags</h4>
                 <table className="w-full border-collapse">
@@ -347,11 +373,12 @@ export default function DocsPage() {
                   </thead>
                   <tbody>
                     {[
-                      { flag: '--miner', def: '', desc: 'Wallet address for mining rewards' },
+                      { flag: '--address', def: '(from wallet)', desc: 'Reward address, dlt1 or raw form (dilithium-miner calls this --miner)' },
                       { flag: '--node', def: '(embedded)', desc: 'Node API URL' },
                       { flag: '--no-node', def: 'false', desc: 'Disable embedded node (requires --node)' },
-                      { flag: '--threads', def: '1', desc: 'Number of mining threads' },
-                      { flag: '--wallet', def: '~/.dilithium/wallet', desc: 'Wallet directory for auto-detection' },
+                      { flag: '--threads', def: 'all cores', desc: 'Number of CPU mining threads' },
+                      { flag: '--wallet', def: '~/.dilithium/wallet', desc: 'Wallet directory to read the address from' },
+                      { flag: '--benchmark', def: 'false', desc: 'Measure your hashrate and exit' },
                     ].map((row, i) => (
                       <tr key={row.flag} className={i % 2 === 0 ? 'bg-space-900/30' : ''}>
                         <td className="py-2 px-4 text-sm font-mono text-crystal-400 border-b border-space-800">{row.flag}</td>
@@ -569,6 +596,10 @@ export default function DocsPage() {
                   <span className="text-nebula-400 font-mono font-bold">Troubleshooting:</span>{' '}
                   &ldquo;GPU mining not available&rdquo; means the binary was built without CUDA. Rebuild with <span className="font-mono text-crystal-400">make gpu</span>.{' '}
                   &ldquo;No kernel image available&rdquo; means SM architecture mismatch. Rebuild with the correct <span className="font-mono text-crystal-400">SM=</span> value.
+                </p>
+                <p className="text-sm text-space-600 mt-2">
+                  &ldquo;Block reward pays dlt1&hellip;&rdquo; means your miner is older than v4.4.3 and was given the dlt1 form of your address.
+                  Upgrade the miner, or pass the raw 40-character form (see <a href="#mining-address" className="text-crystal-400 hover:text-crystal-300">Your mining address</a>).
                 </p>
               </div>
             </div>
