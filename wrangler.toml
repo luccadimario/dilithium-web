@@ -14,3 +14,10 @@ custom_domain = true
 [assets]
 directory = ".open-next/assets"
 binding = "ASSETS"
+
+# Staging copy of the site for checking changes before they go live:
+#   bun run deploy:staging   ->  https://staging.dilithiumcoin.com
+# (search engines are told not to index it; see next.config.ts)
+[env.staging]
+name = "dilithiumcoin-staging"
+routes = [{ pattern = "staging.dilithiumcoin.com", custom_domain = true }]

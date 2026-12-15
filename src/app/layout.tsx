@@ -2,6 +2,7 @@ import type { Metadata } from 'next';
 import { Orbitron, Space_Mono } from 'next/font/google';
 import './globals.css';
 import { DISCORD_URL, GITHUB_URL } from '@/components/links';
+import Announcement from '@/components/Announcement';
 
 const orbitron = Orbitron({
   variable: '--font-orbitron',
@@ -132,6 +133,7 @@ export default function RootLayout({
           dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData) }}
         />
         {children}
+        <Announcement />
       </body>
     </html>
   );

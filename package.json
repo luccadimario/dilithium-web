@@ -7,6 +7,7 @@
     "build": "next build",
     "preview": "opennextjs-cloudflare preview",
     "deploy": "next build && bunx opennextjs-cloudflare build && bunx opennextjs-cloudflare deploy",
+    "deploy:staging": "SITE_ENV=staging bunx opennextjs-cloudflare build && bunx opennextjs-cloudflare deploy --env staging",
     "start": "next start",
     "lint": "eslint"
   },
