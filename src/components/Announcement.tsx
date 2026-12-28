@@ -8,8 +8,8 @@ import { DISCORD_URL } from './links';
 // new notice shows again for people who closed the old one. Set
 // ANNOUNCEMENT to null to remove the bar.
 const ANNOUNCEMENT: { id: string; text: string; linkLabel: string; href: string } | null = {
-  id: '2026-12-vote',
-  text: 'Holders: a vote on reducing the early supply is open until December 28. Node operators: v4.5.0 or newer is required.',
+  id: '2026-12-vote-ext',
+  text: 'Holders: a vote on reducing the early supply is open until January 2, 23:59 UTC. Node operators: v4.5.0 or newer is required.',
   linkLabel: 'Details on Discord',
   href: DISCORD_URL,
 };
